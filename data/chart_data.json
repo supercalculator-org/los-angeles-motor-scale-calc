@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-02471",
+  "article_key": "lams-region-parameter-comparison",
+  "title_en": "0 vs 1: The Same LAMS Scale, 4 Regional Parameter Sets, a 2× Spread",
+  "source_report": "https://www.supercalculator.top/insights/lams-region-parameter-comparison",
+  "chart_type": "bar",
+  "unit": "score",
+  "labels": [
+    "中国大陆参数",
+    "北美参数",
+    "欧盟参数",
+    "亚太/其他参数"
+  ],
+  "values": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "highlight_index": 1
+}

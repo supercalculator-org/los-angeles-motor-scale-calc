@@ -1,0 +1,343 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-02471",
+    "key": "lams-region-parameter-comparison",
+    "kind": "trend",
+    "domain": "HC",
+    "sub_category": "HC-04",
+    "report_url": "https://www.supercalculator.top/insights/lams-region-parameter-comparison"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_hc_2186_los_angeles_motor_scale_lams_hc_2186",
+      "name_source": "generated from id + slug",
+      "calculator_id": "HC-2186",
+      "slug": "los-angeles-motor-scale-lams--hc-2186",
+      "site_url": "https://www.supercalculator.top/calc/los-angeles-motor-scale-lams--hc-2186",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "facial_droop": {
+            "type": "string",
+            "description": "facial_droop (score)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": 0
+          },
+          "facial_droop_unit": {
+            "type": "string",
+            "enum": [
+              "score"
+            ],
+            "default": "score"
+          },
+          "arm_weakness": {
+            "type": "string",
+            "description": "arm_weakness (score)",
+            "enum": [
+              "0",
+              "1",
+              "2"
+            ],
+            "default": 0
+          },
+          "arm_weakness_unit": {
+            "type": "string",
+            "enum": [
+              "score"
+            ],
+            "default": "score"
+          },
+          "grip_strength": {
+            "type": "string",
+            "description": "grip_strength (score)",
+            "enum": [
+              "0",
+              "1",
+              "2"
+            ],
+            "default": 0
+          },
+          "grip_strength_unit": {
+            "type": "string",
+            "enum": [
+              "score"
+            ],
+            "default": "score"
+          }
+        },
+        "required": [
+          "facial_droop",
+          "arm_weakness",
+          "grip_strength"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "lams_total": {
+            "type": "number",
+            "description": "lams_total (score)"
+          },
+          "facial_score": {
+            "type": "number",
+            "description": "facial_score (score)"
+          },
+          "arm_score": {
+            "type": "number",
+            "description": "arm_score (score)"
+          },
+          "grip_score": {
+            "type": "number",
+            "description": "grip_score (score)"
+          },
+          "lvo_flag": {
+            "type": "number",
+            "description": "lvo_flag (flag)"
+          }
+        }
+      },
+      "source": "src/los-angeles-motor-scale-lams--hc-2186.js"
+    },
+    {
+      "name": "calc_hc_3224_f3_lab_05_055_hc_3224",
+      "name_source": "generated from id + slug",
+      "calculator_id": "HC-3224",
+      "slug": "f3-lab-05-055--hc-3224",
+      "site_url": "https://www.supercalculator.top/calc/f3-lab-05-055--hc-3224",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sodium": {
+            "type": "number",
+            "description": "sodium (mmol/L)",
+            "default": 140
+          },
+          "sodium_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L"
+            ],
+            "default": "mmol/L"
+          },
+          "chloride": {
+            "type": "number",
+            "description": "chloride (mmol/L)",
+            "default": 104
+          },
+          "chloride_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L"
+            ],
+            "default": "mmol/L"
+          },
+          "bicarbonate": {
+            "type": "number",
+            "description": "bicarbonate (mmol/L)",
+            "default": 24
+          },
+          "bicarbonate_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L"
+            ],
+            "default": "mmol/L"
+          },
+          "albumin": {
+            "type": "number",
+            "description": "albumin (g/L)",
+            "default": 40
+          },
+          "albumin_unit": {
+            "type": "string",
+            "enum": [
+              "g/L",
+              "g/dL"
+            ],
+            "default": "g/L"
+          },
+          "phosphate": {
+            "type": "number",
+            "description": "phosphate (mmol/L)",
+            "default": 1.1
+          },
+          "phosphate_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "default": "mmol/L"
+          },
+          "patient_temperature": {
+            "type": "number",
+            "description": "patient_temperature (°C)",
+            "default": 37
+          },
+          "patient_temperature_unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "°F"
+            ],
+            "default": "°C"
+          },
+          "ph": {
+            "type": "number",
+            "description": "ph (1)",
+            "default": 7.4
+          },
+          "ph_unit": {
+            "type": "string",
+            "enum": [
+              "1"
+            ],
+            "default": "1"
+          },
+          "paco2": {
+            "type": "number",
+            "description": "paco2 (mmHg)",
+            "default": 40
+          },
+          "paco2_unit": {
+            "type": "string",
+            "enum": [
+              "mmHg",
+              "kPa"
+            ],
+            "default": "mmHg"
+          },
+          "pao2": {
+            "type": "number",
+            "description": "pao2 (mmHg)",
+            "default": 90
+          },
+          "pao2_unit": {
+            "type": "string",
+            "enum": [
+              "mmHg",
+              "kPa"
+            ],
+            "default": "mmHg"
+          },
+          "fio2": {
+            "type": "number",
+            "description": "fio2 (1)",
+            "default": 0.21
+          },
+          "fio2_unit": {
+            "type": "string",
+            "enum": [
+              "1"
+            ],
+            "default": "1"
+          },
+          "lactate": {
+            "type": "number",
+            "description": "lactate (mmol/L)",
+            "default": 1
+          },
+          "lactate_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "default": "mmol/L"
+          }
+        },
+        "required": [
+          "sodium",
+          "chloride",
+          "bicarbonate",
+          "albumin",
+          "phosphate",
+          "patient_temperature",
+          "ph",
+          "paco2",
+          "pao2",
+          "fio2",
+          "lactate"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "anion_gap_corrected": {
+            "type": "number",
+            "description": "anion_gap_corrected (mmol/L)"
+          },
+          "anion_gap_raw": {
+            "type": "number",
+            "description": "anion_gap_raw (mmol/L)"
+          },
+          "anion_gap_albumin": {
+            "type": "number",
+            "description": "anion_gap_albumin (mmol/L)"
+          },
+          "anion_gap_phosphate": {
+            "type": "number",
+            "description": "anion_gap_phosphate (mmol/L)"
+          },
+          "temperature_correction_factor": {
+            "type": "number",
+            "description": "temperature_correction_factor (1)"
+          },
+          "delta_ratio": {
+            "type": "number",
+            "description": "delta_ratio (1)"
+          },
+          "ph_corrected": {
+            "type": "number",
+            "description": "ph_corrected (1)"
+          },
+          "paco2_corrected": {
+            "type": "number",
+            "description": "paco2_corrected (mmHg)"
+          },
+          "pao2_corrected": {
+            "type": "number",
+            "description": "pao2_corrected (mmHg)"
+          },
+          "pf_ratio": {
+            "type": "number",
+            "description": "pf_ratio (mmHg)"
+          }
+        }
+      },
+      "source": "src/f3-lab-05-055--hc-3224.js"
+    }
+  ]
+}

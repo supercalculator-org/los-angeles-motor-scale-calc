@@ -1,0 +1,684 @@
+{
+  "article_id": "TRD-02471",
+  "article_key": "lams-region-parameter-comparison",
+  "content_type": "data_trend_report",
+  "domain": "HC",
+  "sub_category": "HC-04",
+  "report_url": "https://www.supercalculator.top/insights/lams-region-parameter-comparison",
+  "calculators": [
+    {
+      "id": "HC-2186",
+      "slug": "los-angeles-motor-scale-lams--hc-2186",
+      "url": "https://www.supercalculator.top/calc/los-angeles-motor-scale-lams--hc-2186",
+      "standard_ref": "REF-HC-04",
+      "title_en": "Los Angeles Motor Scale (LAMS) Calculator",
+      "title_zh": "LAMS 洛杉矶运动量表（Los Angeles Motor Scale）在线计算器",
+      "source_file": "src/los-angeles-motor-scale-lams--hc-2186.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "facial_droop",
+            "type": "select",
+            "default_value": 0,
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "default_unit": "score",
+            "allowed_units": [
+              "score"
+            ],
+            "unit_factors_to_si": {
+              "score": 1
+            },
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无面瘫（鼻唇沟对称）",
+                "label_en": "Absent (symmetric nasolabial fold)"
+              },
+              {
+                "value": "1",
+                "label_zh": "存在面瘫（鼻唇沟变浅/口角下垂）",
+                "label_en": "Present (flattened nasolabial fold / facial droop)"
+              }
+            ]
+          },
+          {
+            "key": "arm_weakness",
+            "type": "select",
+            "default_value": 0,
+            "min": 0,
+            "max": 2,
+            "step": 1,
+            "default_unit": "score",
+            "allowed_units": [
+              "score"
+            ],
+            "unit_factors_to_si": {
+              "score": 1
+            },
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无手臂无力（可维持平举）",
+                "label_en": "Absent (holds arm up)"
+              },
+              {
+                "value": "1",
+                "label_zh": "轻中度无力（可抬起但迅速下垂）",
+                "label_en": "Mild/moderate weakness (drifts down)"
+              },
+              {
+                "value": "2",
+                "label_zh": "重度无力（不能抗重力抬起）",
+                "label_en": "Severe weakness (falls immediately)"
+              }
+            ]
+          },
+          {
+            "key": "grip_strength",
+            "type": "select",
+            "default_value": 0,
+            "min": 0,
+            "max": 2,
+            "step": 1,
+            "default_unit": "score",
+            "allowed_units": [
+              "score"
+            ],
+            "unit_factors_to_si": {
+              "score": 1
+            },
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "握力正常",
+                "label_en": "Normal grip"
+              },
+              {
+                "value": "1",
+                "label_zh": "握力减弱",
+                "label_en": "Weak grip"
+              },
+              {
+                "value": "2",
+                "label_zh": "不能握拳（握力消失）",
+                "label_en": "Absent grip"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "lams_total",
+            "unit": "score",
+            "precision": 0,
+            "is_primary": true
+          },
+          {
+            "key": "facial_score",
+            "unit": "score",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "arm_score",
+            "unit": "score",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "grip_score",
+            "unit": "score",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "lvo_flag",
+            "unit": "flag",
+            "precision": 0,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "成人常规基准病例",
+          "name_zh_tw": "成人常規基準病例",
+          "name_en": "Standard Adult Baseline Case",
+          "name_ja": "標準的な成人ベースライン症例",
+          "name_fr": "Cas adulte standard de référence",
+          "name_es": "Caso adulto estándar de referencia",
+          "inputs": {
+            "facial_droop": 0,
+            "arm_weakness": 0,
+            "grip_strength": 0
+          },
+          "units": {
+            "facial_droop": "score",
+            "arm_weakness": "score",
+            "grip_strength": "score"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界/轻度异常病例",
+          "name_zh_tw": "臨界/輕度異常病例",
+          "name_en": "Borderline / Mild Abnormal Case",
+          "name_ja": "境界域・軽度異常症例",
+          "name_fr": "Cas limite / anomalie légère",
+          "name_es": "Caso límite / anomalía leve",
+          "inputs": {
+            "facial_droop": 1,
+            "arm_weakness": 1,
+            "grip_strength": 1
+          },
+          "units": {
+            "facial_droop": "score",
+            "arm_weakness": "score",
+            "grip_strength": "score"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "重度超限高危病例",
+          "name_zh_tw": "重度超限高危病例",
+          "name_en": "Severe High-Risk Alert Case",
+          "name_ja": "重度・高リスク警告症例",
+          "name_fr": "Cas sévère à haut risque",
+          "name_es": "Caso grave de alto riesgo",
+          "inputs": {
+            "facial_droop": 1,
+            "arm_weakness": 2,
+            "grip_strength": 2
+          },
+          "units": {
+            "facial_droop": "score",
+            "arm_weakness": "score",
+            "grip_strength": "score"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "美制/传统单位换算",
+          "name_zh_tw": "美制/傳統單位換算",
+          "name_en": "US / Conventional Units Conversion",
+          "name_ja": "米国式・従来単位への換算",
+          "name_fr": "Conversion d'unités US / usuelles",
+          "name_es": "Conversión a unidades EE. UU. / convencionales",
+          "inputs": {
+            "facial_droop": 0,
+            "arm_weakness": 0,
+            "grip_strength": 1
+          },
+          "units": {
+            "facial_droop": "score",
+            "arm_weakness": "score",
+            "grip_strength": "score"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "特殊人群参数校核",
+          "name_zh_tw": "特殊族群參數校核",
+          "name_en": "Special Population Calibration",
+          "name_ja": "特殊患者群のパラメータ校正",
+          "name_fr": "Calibration pour population spéciale",
+          "name_es": "Calibración para población especial",
+          "inputs": {
+            "facial_droop": 0,
+            "arm_weakness": 1,
+            "grip_strength": 0
+          },
+          "units": {
+            "facial_droop": "score",
+            "arm_weakness": "score",
+            "grip_strength": "score"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "HC-3224",
+      "slug": "f3-lab-05-055--hc-3224",
+      "url": "https://www.supercalculator.top/calc/f3-lab-05-055--hc-3224",
+      "standard_ref": "F3-CLSIC28",
+      "title_en": "Blood Gas & Acid-Base Interpretation: Anion Gap (AG) with Temperature Correction",
+      "title_zh": "血气分析与酸碱平衡判读：阴离子间隙（AG）与体温校正系数",
+      "source_file": "src/f3-lab-05-055--hc-3224.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "sodium",
+            "type": "number",
+            "default_value": 140,
+            "min": 60,
+            "max": 220,
+            "step": 0.1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1
+            }
+          },
+          {
+            "key": "chloride",
+            "type": "number",
+            "default_value": 104,
+            "min": 30,
+            "max": 200,
+            "step": 0.1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1
+            }
+          },
+          {
+            "key": "bicarbonate",
+            "type": "number",
+            "default_value": 24,
+            "min": 1,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1
+            }
+          },
+          {
+            "key": "albumin",
+            "type": "number",
+            "default_value": 40,
+            "min": 10,
+            "max": 70,
+            "step": 0.1,
+            "default_unit": "g/L",
+            "allowed_units": [
+              "g/L",
+              "g/dL"
+            ],
+            "unit_factors_to_si": {
+              "g/L": 1,
+              "g/dL": 10
+            }
+          },
+          {
+            "key": "phosphate",
+            "type": "number",
+            "default_value": 1.1,
+            "min": 0.1,
+            "max": 5,
+            "step": 0.01,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1,
+              "mg/dL": 0.3229
+            }
+          },
+          {
+            "key": "patient_temperature",
+            "type": "number",
+            "default_value": 37,
+            "min": 25,
+            "max": 45,
+            "step": 0.1,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1,
+              "°F": 0.5556
+            }
+          },
+          {
+            "key": "ph",
+            "type": "number",
+            "default_value": 7.4,
+            "min": 6.5,
+            "max": 8,
+            "step": 0.01,
+            "default_unit": "1",
+            "allowed_units": [
+              "1"
+            ],
+            "unit_factors_to_si": {
+              "1": 1
+            }
+          },
+          {
+            "key": "paco2",
+            "type": "number",
+            "default_value": 40,
+            "min": 5,
+            "max": 200,
+            "step": 0.1,
+            "default_unit": "mmHg",
+            "allowed_units": [
+              "mmHg",
+              "kPa"
+            ],
+            "unit_factors_to_si": {
+              "mmHg": 1,
+              "kPa": 7.5006
+            }
+          },
+          {
+            "key": "pao2",
+            "type": "number",
+            "default_value": 90,
+            "min": 10,
+            "max": 700,
+            "step": 0.1,
+            "default_unit": "mmHg",
+            "allowed_units": [
+              "mmHg",
+              "kPa"
+            ],
+            "unit_factors_to_si": {
+              "mmHg": 1,
+              "kPa": 7.5006
+            }
+          },
+          {
+            "key": "fio2",
+            "type": "number",
+            "default_value": 0.21,
+            "min": 0.21,
+            "max": 1,
+            "step": 0.01,
+            "default_unit": "1",
+            "allowed_units": [
+              "1"
+            ],
+            "unit_factors_to_si": {
+              "1": 1
+            }
+          },
+          {
+            "key": "lactate",
+            "type": "number",
+            "default_value": 1,
+            "min": 0,
+            "max": 30,
+            "step": 0.1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1,
+              "mg/dL": 0.111
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "anion_gap_corrected",
+            "unit": "mmol/L",
+            "precision": 2,
+            "is_primary": true
+          },
+          {
+            "key": "anion_gap_raw",
+            "unit": "mmol/L",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "anion_gap_albumin",
+            "unit": "mmol/L",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "anion_gap_phosphate",
+            "unit": "mmol/L",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "temperature_correction_factor",
+            "unit": "1",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "delta_ratio",
+            "unit": "1",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "ph_corrected",
+            "unit": "1",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "paco2_corrected",
+            "unit": "mmHg",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "pao2_corrected",
+            "unit": "mmHg",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "pf_ratio",
+            "unit": "mmHg",
+            "precision": 1,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "成人常规基准病例",
+          "name_zh_tw": "成人常規基準病例",
+          "name_en": "Standard Adult Baseline Case",
+          "name_ja": "標準的な成人ベースライン症例",
+          "name_fr": "Cas adulte standard de référence",
+          "name_es": "Caso adulto estándar de referencia",
+          "inputs": {
+            "sodium": 140,
+            "chloride": 104,
+            "bicarbonate": 24,
+            "albumin": 40,
+            "phosphate": 1.1,
+            "patient_temperature": 37,
+            "ph": 7.4,
+            "paco2": 40,
+            "pao2": 90,
+            "fio2": 0.21,
+            "lactate": 1
+          },
+          "units": {
+            "sodium": "mmol/L",
+            "chloride": "mmol/L",
+            "bicarbonate": "mmol/L",
+            "albumin": "g/L",
+            "phosphate": "mmol/L",
+            "patient_temperature": "°C",
+            "ph": "1",
+            "paco2": "mmHg",
+            "pao2": "mmHg",
+            "fio2": "1",
+            "lactate": "mmol/L"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界/轻度异常病例",
+          "name_zh_tw": "臨界/輕度異常病例",
+          "name_en": "Borderline / Mild Abnormal Case",
+          "name_ja": "境界域・軽度異常症例",
+          "name_fr": "Cas limite / anomalie légère",
+          "name_es": "Caso límite / anomalía leve",
+          "inputs": {
+            "sodium": 140,
+            "chloride": 105,
+            "bicarbonate": 21,
+            "albumin": 33,
+            "phosphate": 1,
+            "patient_temperature": 38.3,
+            "ph": 7.33,
+            "paco2": 34,
+            "pao2": 78,
+            "fio2": 0.28,
+            "lactate": 2.3
+          },
+          "units": {
+            "sodium": "mmol/L",
+            "chloride": "mmol/L",
+            "bicarbonate": "mmol/L",
+            "albumin": "g/L",
+            "phosphate": "mmol/L",
+            "patient_temperature": "°C",
+            "ph": "1",
+            "paco2": "mmHg",
+            "pao2": "mmHg",
+            "fio2": "1",
+            "lactate": "mmol/L"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "重度超限高危病例",
+          "name_zh_tw": "重度超限高危病例",
+          "name_en": "Severe High-Risk Alert Case",
+          "name_ja": "重度・高リスク警告症例",
+          "name_fr": "Cas sévère à haut risque",
+          "name_es": "Caso grave de alto riesgo",
+          "inputs": {
+            "sodium": 138,
+            "chloride": 100,
+            "bicarbonate": 10,
+            "albumin": 26,
+            "phosphate": 1.6,
+            "patient_temperature": 39.2,
+            "ph": 7.15,
+            "paco2": 28,
+            "pao2": 60,
+            "fio2": 0.6,
+            "lactate": 5.5
+          },
+          "units": {
+            "sodium": "mmol/L",
+            "chloride": "mmol/L",
+            "bicarbonate": "mmol/L",
+            "albumin": "g/L",
+            "phosphate": "mmol/L",
+            "patient_temperature": "°C",
+            "ph": "1",
+            "paco2": "mmHg",
+            "pao2": "mmHg",
+            "fio2": "1",
+            "lactate": "mmol/L"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "美制/传统单位换算",
+          "name_zh_tw": "美制/傳統單位換算",
+          "name_en": "US / Conventional Units Conversion",
+          "name_ja": "米国式・従来単位への換算",
+          "name_fr": "Conversion d'unités US / usuelles",
+          "name_es": "Conversión a unidades EE. UU. / convencionales",
+          "inputs": {
+            "sodium": 140,
+            "chloride": 104,
+            "bicarbonate": 24,
+            "albumin": 4,
+            "phosphate": 4,
+            "patient_temperature": 98.6,
+            "ph": 7.4,
+            "paco2": 5.33,
+            "pao2": 12,
+            "fio2": 0.21,
+            "lactate": 1
+          },
+          "units": {
+            "sodium": "mmol/L",
+            "chloride": "mmol/L",
+            "bicarbonate": "mmol/L",
+            "albumin": "g/dL",
+            "phosphate": "mg/dL",
+            "patient_temperature": "°F",
+            "ph": "1",
+            "paco2": "kPa",
+            "pao2": "kPa",
+            "fio2": "1",
+            "lactate": "mmol/L"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "特殊人群参数校核",
+          "name_zh_tw": "特殊族群參數校核",
+          "name_en": "Special Population Calibration",
+          "name_ja": "特殊患者群のパラメータ校正",
+          "name_fr": "Calibration pour population spéciale",
+          "name_es": "Calibración para población especial",
+          "inputs": {
+            "sodium": 136,
+            "chloride": 102,
+            "bicarbonate": 23,
+            "albumin": 44,
+            "phosphate": 1.3,
+            "patient_temperature": 38.5,
+            "ph": 7.38,
+            "paco2": 42,
+            "pao2": 85,
+            "fio2": 0.21,
+            "lactate": 1.2
+          },
+          "units": {
+            "sodium": "mmol/L",
+            "chloride": "mmol/L",
+            "bicarbonate": "mmol/L",
+            "albumin": "g/L",
+            "phosphate": "mmol/L",
+            "patient_temperature": "°C",
+            "ph": "1",
+            "paco2": "mmHg",
+            "pao2": "mmHg",
+            "fio2": "1",
+            "lactate": "mmol/L"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}
